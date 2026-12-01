@@ -14,8 +14,10 @@ import {
   Loader2,
   Cpu,
   Zap,
+  LogOut,
 } from "lucide-react";
 import { useAuth } from "@/hooks/user-auth";
+import { Button } from "@/components/ui/button";
 
 const MENU_GROUPS = [
   {
@@ -60,7 +62,7 @@ export default function ProfileLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, loading: authLoading, updateUser } = useAuth();
+  const { user, loading: authLoading, logoutSession } = useAuth();
 
   useEffect(() => {
     const handleStorageChange = () => {
@@ -233,12 +235,19 @@ export default function ProfileLayout({
                   </div>
                 </div>
               ))}
+              <Button
+                onClick={logoutSession}
+                className="w-full text-xs font-bold bg-transparent outline outline-blue-500/30 hover:bg-red-500/80 text-slate-400 hover:text-slate-100 border border-blue-500/30 hover:border-blue-400/50 transition-all cursor-pointer"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </Button>
             </nav>
           </aside>
 
           {/* CỘT PHẢI: Dynamic Content Card (Nội dung từng tab) */}
-          <main className="lg:col-span-3 bg-slate-100/80 backdrop-blur-2xl rounded-2xl p-6 sm:p-8 border border-slate-100 shadow-2xl min-h-130 relative overflow-hidden shadow-blue-800/50">
-            <div className="absolute top-0 right-0 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
+          <main className="lg:col-span-3 backdrop-blur-2xl rounded-2xl p-1 border border-slate-100 shadow-2xl min-h-130 relative overflow-hidden shadow-blue-800/50">
+            <div className="absolute top-0 right-0 w-72 h-86 bg-blue-500/5 rounded-full blur-3xl pointer-events-none" />
 
             {children}
           </main>
