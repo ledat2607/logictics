@@ -9,6 +9,8 @@ const orderRoutes = require("./routes/order");
 const authRoutes = require("./routes/auth");
 const userRoutes = require("./routes/user");
 const addressRoutes = require("./routes/address");
+const bankCardRoutes = require("./routes/bank");
+
 
 const PORT = process.env.PORT || 5000;
 const app = express();
@@ -61,6 +63,8 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/addresses", addressRoutes);
+app.use("/api/banks", bankCardRoutes);
+
 
 app.listen(PORT, () => {
   console.log(`Server đang chạy tại http://localhost:${PORT}`);
