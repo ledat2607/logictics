@@ -375,3 +375,89 @@ exports.getOrderByUser = async (req, res) => {
     });
   }
 };
+
+exports.getAllOrders = async (req, res) => {
+  try {
+    const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
+    const limit = Math.min(
+      Math.max(parseInt(req.query.limit, 10) || 10, 1),
+      100,
+    );
+    const offset = (page - 1) * limit;
+
+    const status = String(req.query.status || "")
+      .trim()
+      .toLowerCase();
+    const search = String(req.query.q ?? req.query.search ?? "").trim();
+
+    const conditions = [];
+    const params = [];
+
+    if (status && status !== "all") {
+      params.push(status);
+      conditions.push(`LOWER(COALESCE(o.status, '')) = $${params.length}`);
+    }
+
+    if (search) {
+      params.push(`%${search}%`);
+      const idx = params.length;
+      conditions.push(`(
+    COALESCE(o.tracking_code, '') ILIKE $${idx}
+    OR COALESCE(o.receiver_name, '') ILIKE $${idx}
+    OR COALESCE(o.receiver_phone, '') ILIKE $${idx}
+    OR COALESCE(o.sender_name, '') ILIKE $${idx}
+    OR COALESCE(o.sender_phone, '') ILIKE $${idx}
+    OR COALESCE(u.full_name, '') ILIKE $${idx}
+  )`);
+    }
+
+    const whereClause =
+      conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+
+    console.log("ADMIN ORDERS QUERY:", { whereClause, params });
+    console.log("ADMIN ORDERS QUERY:", req.query);
+
+    const countQuery = `
+      SELECT COUNT(*)::int AS total
+      FROM orders o
+      LEFT JOIN users u ON u.id = o.customer_id
+      ${whereClause}
+    `;
+
+    const countResult = await db.query(countQuery, params);
+    const total = countResult.rows[0]?.total || 0;
+
+    const dataParams = [...params, limit, offset];
+    const dataQuery = `
+      SELECT
+        o.*,
+        u.full_name AS customer_name,
+        u.email AS customer_email,
+        u.phone AS customer_phone
+      FROM orders o
+      LEFT JOIN users u ON u.id = o.customer_id
+      ${whereClause}
+      ORDER BY o.created_at DESC, o.id DESC
+      LIMIT $${dataParams.length - 1} OFFSET $${dataParams.length}
+    `;
+
+    const { rows } = await db.query(dataQuery, dataParams);
+
+    return res.status(200).json({
+      success: true,
+      data: rows,
+      pagination: {
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit) || 1,
+      },
+    });
+  } catch (error) {
+    console.error("Lỗi lấy danh sách đơn hàng:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Không thể tải danh sách đơn hàng!",
+    });
+  }
+};

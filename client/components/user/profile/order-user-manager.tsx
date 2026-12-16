@@ -1,13 +1,8 @@
 import React, { useState, useEffect } from "react";
 import {
   Package,
-  MapPin,
   Search,
   RefreshCw,
-  Clock,
-  ArrowRight,
-  CheckCircle2,
-  ShieldCheck,
 } from "lucide-react";
 import { Order, useOrder } from "@/hooks/use-order";
 
