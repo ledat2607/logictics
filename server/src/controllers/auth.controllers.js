@@ -156,6 +156,7 @@ exports.login = async (req, res) => {
       userId: user.id,
       role: user.role,
       email: user.email,
+      avatar_url: user.avatar_url,
     };
 
     const accessToken = generateAccessToken(tokenPayload);

@@ -71,16 +71,21 @@ export function AvatarDropdown({ user, logout }: AvatarDropdownProps) {
             </DropdownMenuItem>
           </Link>
 
-          {(user?.role === "ADMIN" || user?.role === "DRIVER") && (
-            <DropdownMenuItem className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100/80 cursor-pointer transition-colors">
-              <span className="flex items-center gap-2.5">
-                <LayoutDashboard className="size-4 text-emerald-600" />
-                Trang quản lý
-              </span>
-              <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 border border-emerald-200">
-                {user?.role}
-              </span>
-            </DropdownMenuItem>
+          {(user?.role === "admin" ||
+            user?.role === "driver" ||
+            user?.role === "warehouse_staff") && (
+            <Link href={"/admin"}>
+              {" "}
+              <DropdownMenuItem className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100/80 cursor-pointer transition-colors">
+                <span className="flex items-center gap-2.5">
+                  <LayoutDashboard className="size-4 text-emerald-600" />
+                  Trang quản lý
+                </span>
+                <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-600 border border-emerald-200">
+                  {user?.role}
+                </span>
+              </DropdownMenuItem>
+            </Link>
           )}
 
           <DropdownMenuItem className="flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100/80 cursor-pointer transition-colors">

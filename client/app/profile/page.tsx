@@ -10,7 +10,7 @@ import { ProfileGeneralForm } from "@/components/user/profile/profile-form";
 export default function ProfilePage() {
   const { user, token, loading: authLoading, updateUser } = useAuth();
   const router = useRouter();
-
+  console.log(user)
   const [activeTab, setActiveTab] = useState<
     "general" | "kyc" | "addresses" | "order" | "bank" | "membership"
   >("general");
